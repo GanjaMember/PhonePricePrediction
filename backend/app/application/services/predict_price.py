@@ -1,7 +1,7 @@
-from app.domain.schemes.phone import PhoneFeatures
-from app.domain.interfaces.data_processor import IDataProcessor
-from app.domain.interfaces.data_store import IDataStore
-from app.domain.interfaces.model import IModel
+from app.application.dto.phone import PhoneData
+from app.application.interfaces.data_processor import IDataProcessor
+from app.application.interfaces.data_store import IDataStore
+from app.application.interfaces.model import IModel
 
 
 class PredictPriceService:
@@ -12,8 +12,9 @@ class PredictPriceService:
         self.data_store = data_store
         self.model = model
 
-    def predict_price(self, data: PhoneFeatures):
+    def predict_price(self, data: PhoneData):
         X = self.processor.process_data(data)
+        print(X)
         price = self.model.predict(X)
         self.data_store.store_prediction(data, price, 0)
         return price

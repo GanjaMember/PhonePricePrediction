@@ -1,11 +1,11 @@
-from pydantic import BaseModel
+from dataclasses import dataclass
 
 
-# Модель входных данных
-class PhoneFeatures(BaseModel):
+@dataclass
+class PhoneData:
     brand: str
     model: str
-    sd_card: bool
+    sd_card: str
     main_camera: str
     resolution: str
     display: str

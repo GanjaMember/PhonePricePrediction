@@ -1,10 +1,10 @@
-from app.domain.interfaces.model import IModel
-from typing import Iterable
+from app.application.interfaces.model import IModel
+from app.application.types import FeatureVector
 
 
 class Model(IModel):
     # ========== Public API ==========
-    def predict(self, data: Iterable) -> float:
+    def predict(self, data: FeatureVector) -> float:
         return 0
 
     # ========== Private API ==========

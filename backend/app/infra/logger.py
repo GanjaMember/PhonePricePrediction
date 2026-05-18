@@ -2,8 +2,7 @@ import logging
 
 
 def configure_logging() -> None:
-    # TODO: add logging format configuration
-    pass
+    logging.basicConfig(level=logging.DEBUG)
 
 
 def get_logger(name: str) -> logging.Logger:
