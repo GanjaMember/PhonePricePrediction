@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class DatabaseSettings(BaseSettings):
     database_user: str = "appuser"
     database_password: str = "superpassword"
-    database_host: str = "localhost"
+    database_host: str = "postgres"
     database_port: str = "5432"
     database_name: str = "phones"
     echo: bool = False
