@@ -14,7 +14,7 @@ class PredictPriceService:
 
     def predict_price(self, data: PhoneData):
         X = self.processor.process_data(data)
-        print(X)
-        price = self.model.predict(X)
+        y_pred = self.model.predict(X)
+        price = self.processor.inverse_scale_price(y_pred)
         self.data_store.store_prediction(data, price, 0)
         return price
