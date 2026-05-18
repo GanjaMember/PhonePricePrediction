@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
-from datetime import datetime
+from app.application.dto.prediction import Prediction
 
 
 class IDataStore(ABC):
     @abstractmethod
-    def store_prediction(self, prediction: float, timestamp: datetime) -> None:
+    async def save_prediction(self, prediction: Prediction) -> None:
         pass
