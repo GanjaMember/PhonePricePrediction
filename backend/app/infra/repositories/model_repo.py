@@ -22,3 +22,10 @@ class Model(IModel):
         if self.model is None:
             with open(MODEL_PATH, "rb") as file:
                 self.model = pickle.load(file)
+
+
+_model = Model()
+
+
+def get_model() -> Model:
+    return _model

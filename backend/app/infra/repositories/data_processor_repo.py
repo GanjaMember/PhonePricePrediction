@@ -2,7 +2,11 @@ from app.application.interfaces.data_processor import IDataProcessor
 from app.application.dto.phone import PhoneData
 from app.application.types import FeatureVector
 from app.infra.logger import get_logger
-from app.infra.config.app import DATA_SCALER_PATH, PRICE_SCALER_PATH, FREQUENCY_MAPS_PATH
+from app.infra.config.app import (
+    DATA_SCALER_PATH,
+    PRICE_SCALER_PATH,
+    FREQUENCY_MAPS_PATH,
+)
 from typing import Union
 import pandas as pd
 import numpy as np
@@ -138,3 +142,10 @@ class DataProcessor(IDataProcessor):
         if self.data_scaler is None:
             raise Exception("The data scaler isn't loaded")
         return self.data_scaler.transform(data)
+
+
+_processor = DataProcessor()
+
+
+def get_processor() -> DataProcessor:
+    return _processor

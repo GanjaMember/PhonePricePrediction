@@ -3,7 +3,6 @@ from app.application.interfaces.data_processor import IDataProcessor
 from app.application.interfaces.data_store import IDataStore
 from app.application.interfaces.model import IModel
 from app.application.dto.prediction import Prediction
-from app.infra.db.session import session_scope
 import uuid
 from datetime import datetime
 
